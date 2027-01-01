@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>divinehousescript</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#effff6;--money:#6dffb0;--gold:#ffd76a;--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.22);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#1c8f6a,transparent 45%),radial-gradient(circle at 90% 60%,#2a4fa8,transparent 50%),#06231d;background-attachment:fixed}
+canvas#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:620px;margin:auto;padding:32px 16px}
+h1{font-size:clamp(2rem,9vw,3rem);margin:0;overflow-wrap:anywhere}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.25)}
+input{width:100%;padding:14px 16px;font:inherit;color:var(--ink);margin:12px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;margin-bottom:12px}
+button{font:inherit;font-weight:600;border:0;border-radius:14px;padding:11px 18px;background:var(--money);color:#04231a;cursor:pointer}
+dialog{width:min(92vw,440px);color:var(--ink);padding:22px;background:rgba(15,60,50,.75)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+pre{white-space:pre-wrap;word-break:break-all;background:rgba(0,0,0,.35);padding:14px;border-radius:12px;max-height:40vh;overflow:auto}
+.hold{width:100%;padding:18px;user-select:none;touch-action:none;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--money) var(--p,0%))}
+input[type=range]{accent-color:var(--gold);padding:0}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+<h1>divinehousescript</h1>
+<p>Tìm script Blox Fruits, cập nhật mỗi ngày.</p>
+<input class="glass" id="q" placeholder="Tìm script…" aria-label="Tìm script">
+<div id="list"></div>
+</main>
+<dialog class="glass" id="box">
+<h2 id="title"></h2>
+<div id="step"></div>
+<p><button class="ghost" onclick="box.close()">Đóng</button></p>
+</dialog>
+<script>
+// Thêm script của bạn vào đây
+const SCRIPTS=[
+ {name:"👑 Realkid hub",code:"getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()"},
+ {name:"🌙 Night hub",code:"loadstring(game:HttpGet(\"https://nighthub.site/loader.lua\"))()"},
+ {name:"🧸 Teddy Hub Kaitun",code:"repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer\n\ngetgenv().Team = \"Pirates\"\n\ngetgenv().SettingFarm = {\n    [\"Fruits\"] = {\n        [\"Fruit\"] = {\n            [\"EatFruitFromStorage\"] = false,\n            [\"FruitEat\"] = {\n                [1] = {\"\", \"\", \"\"},\n                [2] = {},\n            },\n        },\n    },\n    [\"White Screen\"] = false,\n    [\"Boost FPS\"] = {\n        [\"FpsBoost\"] = true,\n    },\n    [\"Lock Fps\"] = {\n        [\"Enabled\"] = false,\n        [\"FpsCap\"] = 60,\n    },\n    [\"Settings\"] = {\n        [\"TweenSpeed\"] = 180,\n        [\"TripleQuest\"] = true,\n        [\"AutoAddStats\"] = true,\n        [\"RedeemCode\"] = true,\n        [\"Sea2KeyHop\"] = true,\n        [\"HopIfFoundNearExploiter\"] = true,\n        [\"Mastery\"] = false,\n    },\n    [\"Farm\"] = {\n        [\"Get Items\"] = {\n            [\"FarmPole\"] = false,\n            [\"FarmItems\"] = false,\n            [\"CDK\"] = true,\n            [\"Saber\"] = true,\n            [\"SoulGuita\"] = true,\n            [\"SoulGuitaHop\"] = true,\n            [\"SwanFruitHop\"] = true,\n        },\n    },\n}\n\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/teddyhubdev/diepvy/refs/heads/main/TeddyHub-kaitunBF.lua\"))()"},
+ {name:"⚡ Gbzyyu Hub",code:"loadstring(game:HttpGet(\"https://raw.githubusercontent.com/kazzzmo/bloxfruits01/refs/heads/main/gbZyuu.lua\"))()"},
+ {name:"🔥 KS Hub",code:"loadstring(game:HttpGet(\"https://raw.githubusercontent.com/flametest08-lgtm/kshub/refs/heads/main/mainbf.txt\"))()"},
+ {name:"🦊 Kitsune Hub",code:"loadstring(game:HttpGet(\"https://flowauth.net/v1/loaders/kitsunescriptbloxfruitmain.lua\"))()"},
+ {name:"🌊 Aquamarine Hub",code:"loadstring(game:HttpGet(\"https://raw.githubusercontent.com/bloxfruitsnokey/Redz/refs/heads/main/Aquamarine/v9.3.luau\"))()"},
+ {name:"🌸 Kasumi Hub",code:"loadstring(game:HttpGet(\"https://raw.githubusercontent.com/RenjiYuusei/javhdz/refs/heads/main/heovl.lua\"))()"},
+ {name:"Arceus X Vng",url:"https://www.mediafire.com/file/mdrr2x6ftvfhr7s/arceus-x-vng-2749.apk/file",img:"data:image/jpeg;base64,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"}
+];
+const $=id=>document.getElementById(id);
+function render(){
+  const k=$('q').value.toLowerCase();
+  $('list').innerHTML='';
+  SCRIPTS.filter(s=>s.name.toLowerCase().includes(k)).forEach(s=>{
+    const d=document.createElement('div');d.className='item glass';
+    d.innerHTML='<strong></strong><button>Lấy script</button>';
+    d.firstChild.textContent=s.name;
+    d.lastChild.onclick=()=>open_(s);
+    if(s.img){const i=new Image();i.src=s.img;i.alt='';i.style.cssText='width:44px;height:44px;border-radius:50%;margin-right:10px;vertical-align:middle';d.firstChild.prepend(i)}
+    $('list').append(d);
+  });
+  if(!$('list').children.length)$('list').textContent='Không có script nào khớp. Thử từ khóa khác.';
+}
+$('q').oninput=render;render();
+
+let cur,timer;
+function open_(s){cur=s;$('title').textContent=s.name;step1();$('box').showModal()}
+$('box').onclose=()=>clearInterval(timer);
+function step1(){
+  $('step').innerHTML='<p>Bước 1/4: Nhấn giữ nút bên dưới</p><button class="hold" id="h">Giữ 0%</button>';
+  const h=$('h');let p=0;
+  const stop=()=>{clearInterval(timer);p=0;h.style.setProperty('--p','0%');h.textContent='Giữ 0%'};
+  h.onpointerdown=()=>{clearInterval(timer);timer=setInterval(()=>{p+=4;h.style.setProperty('--p',p+'%');h.textContent='Giữ '+p+'%';if(p>=100){clearInterval(timer);slide(2,'Kéo mảnh ghép 🧩 vào đúng vạch',Math.floor(30+Math.random()*50))}},60)};
+  h.onpointerup=h.onpointerleave=h.onpointercancel=stop;
+  h.oncontextmenu=e=>e.preventDefault();
+}
+function slide(n,text,target){
+  $('step').innerHTML='<p>Bước '+n+'/4: '+text+(n==2?' (vị trí '+target+')':'')+'</p><input type="range" id="r" value="0" aria-label="Thanh trượt"><p id="v">0</p>';
+  $('r').oninput=e=>$('v').textContent=e.target.value;
+  $('r').onchange=e=>{
+    if(Math.abs(e.target.value-target)<=3) n==2?slide(3,'Trượt hết sang phải để xác nhận',100):step4();
+  };
+}
+function step4(){
+  const code=String(Math.floor(1000+Math.random()*9000));
+  $('step').innerHTML='<p>Bước 4/4: Nhập mã <strong>'+code+'</strong></p><input class="glass" id="c" inputmode="numeric" maxlength="4" aria-label="Mã xác nhận"><button id="ok">Mở script</button>';
+  $('ok').onclick=()=>{if($('c').value===code)show();else $('c').value=''};
+}
+function show(){
+  if(cur.url){$('step').innerHTML='<a target="_blank" rel="noopener"><button>Tải APK</button></a>';$('step').firstChild.href=cur.url;return}
+  $('step').innerHTML='<pre></pre><button id="cp">Sao chép script</button>';
+  $('step').firstChild.textContent=cur.code;
+  $('cp').onclick=async e=>{try{await navigator.clipboard.writeText(cur.code);e.target.textContent='Đã sao chép'}catch{e.target.textContent='Hãy bôi đen để sao chép'}};
+}
+
+const c=$('rain'),x=c.getContext('2d');let W,H;
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();onresize=size;
+const drops=Array.from({length:40},()=>({x:Math.random(),y:Math.random()*H,s:16+Math.random()*22,v:.6+Math.random()*1.6,a:Math.random()*6}));
+(function fall(){
+  x.clearRect(0,0,W,H);
+  for(const d of drops){
+    d.y+=d.v;d.a+=.02;if(d.y>H+30)d.y=-30;
+    x.save();x.translate(d.x*W,d.y);x.scale(Math.cos(d.a)||.1,1);
+    x.font='800 '+d.s+'px sans-serif';x.fillStyle='rgba(125,255,175,.55)';x.fillText(d.s>30?'💵':'$',0,0);x.restore();
+  }
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(fall);
+})();
+</script>
+</body>
+</html>
